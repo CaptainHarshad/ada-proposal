@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Proposal for Ada Group — Goldenflitch Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..900,0..100;1,9..144,200..900,0..100&family=Manrope:wght@200..800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red: #e3001e;
+    --red-deep: #820019;
+    --red-tint: rgba(227,0,30,.08);
+    --ink: #0c0c0d;
+    --ink-soft: #1a1a1c;
+    --paper: #f4f1ec;
+    --paper-warm: #ebe6dd;
+    --line: #d6d0c3;
+    --grey-65: #6b6b6e;
+    --grey-40: #afafb1;
+    --grey-24: #cacacc;
+    /* sub-brand accents */
+    --concrete: #5a5a5d;
+    --voltage: #d99700;
+    --solvent: #0a7e7a;
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Manrope', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-weight: 400;
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  ::selection{ background: var(--red); color: var(--paper);}
+
+  body::before{
+    content:'';
+    position: fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1000;
+    opacity:.35;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  .wrap{ max-width: 1280px; margin: 0 auto; padding: 0 48px;}
+  .narrow{ max-width: 920px; margin: 0 auto; padding: 0 48px;}
+
+  @media (max-width: 720px){
+    .wrap, .narrow{ padding: 0 22px;}
+  }
+
+  /* ============================================================
+     TOP META BAR
+     ============================================================ */
+  .meta-bar{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 50;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    padding: 18px 48px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    mix-blend-mode: difference;
+    color: #f4f1ec;
+  }
+  .meta-bar .dot{ width:6px;height:6px;border-radius:50%;background:var(--red); display:inline-block; margin-right:8px; animation: pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{ 0%,100%{transform:scale(1); opacity:1} 50%{transform:scale(1.5); opacity:.4}}
+
+  @media (max-width: 720px){
+    .meta-bar{ padding: 14px 22px; font-size: 10px;}
+    .meta-bar .meta-right{ display:none;}
+  }
+
+  /* Goldenflitch wordmark — uses currentColor, three sizes */
+  .gf-logo{
+    display: inline-block;
+    vertical-align: middle;
+    fill: currentColor;
+    color: inherit;
+    height: 11px;
+    width: 58px;
+    flex-shrink: 0;
+  }
+  .gf-logo.md{ height: 16px; width: 84px;}
+  .gf-logo.lg{ height: 22px; width: 116px;}
+  .gf-logo.block{ display: block;}
+  @media (max-width: 720px){
+    .gf-logo.md{ height: 14px; width: 74px;}
+  }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero{
+    min-height: 100vh;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 0 60px;
+  }
+
+  .hero-shape{
+    position:absolute;
+    right:-180px;
+    top:50%;
+    transform: translateY(-50%);
+    width: 900px;
+    height: 900px;
+    pointer-events:none;
+    will-change: transform;
+  }
+  .hero-shape svg{ width:100%; height:100%;}
+
+  .hero-shape::after{
+    content:'';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 30%, var(--ink) 75%);
+  }
+
+  .hero-grid{
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events:none;
+  }
+
+  .hero-top{
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 32px;
+    padding: 0 48px;
+  }
+
+  .kicker{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.6);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+  }
+  .kicker .bar{ width: 40px; height:1px; background: var(--red);}
+
+  .hero-meta-right{
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    line-height: 1.8;
+  }
+  .hero-meta-right strong{ color: var(--paper); font-weight: 500;}
+
+  .hero-center{
+    position: relative;
+    z-index: 2;
+    padding: 0 48px;
+    margin-top: auto;
+    margin-bottom: 60px;
+  }
+
+  .hero-eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: rise 1.1s .2s forwards cubic-bezier(.2,.7,.2,1);
+  }
+
+  h1.hero-title{
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(56px, 9.5vw, 168px);
+    line-height: .92;
+    letter-spacing: -0.03em;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  h1.hero-title .line{ display:block; overflow:hidden;}
+  h1.hero-title .line span{
+    display:block;
+    transform: translateY(110%);
+    animation: rise 1.2s forwards cubic-bezier(.2,.8,.2,1);
+  }
+  h1.hero-title .line:nth-child(1) span{ animation-delay: .25s;}
+  h1.hero-title .line:nth-child(2) span{ animation-delay: .42s;}
+  h1.hero-title .line:nth-child(3) span{ animation-delay: .58s;}
+  h1.hero-title .accent{ color: var(--red); font-style: italic; font-weight: 400;}
+
+  @keyframes rise{
+    from{ transform: translateY(110%); opacity:0;}
+    to  { transform: translateY(0); opacity:1;}
+  }
+
+  .hero-subtitle{
+    margin-top: 36px;
+    max-width: 540px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: rgba(255,255,255,.7);
+    opacity: 0;
+    animation: rise 1.1s 1s forwards cubic-bezier(.2,.7,.2,1);
+  }
+
+  .hero-bottom{
+    position: relative;
+    z-index: 2;
+    padding: 0 48px;
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-end;
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 28px;
+  }
+
+  .hero-bottom-item{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+  }
+  .hero-bottom-item strong{ display:block; color: var(--paper); font-size: 14px; letter-spacing: .08em; margin-top: 6px; font-weight: 500;}
+
+  .scroll-cue{
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    z-index: 3;
+  }
+  .scroll-cue::before, .scroll-cue::after{
+    content:'';
+    width: 30px; height:1px; background: rgba(255,255,255,.3);
+  }
+
+  @media (max-width: 900px){
+    .hero-top, .hero-center, .hero-bottom{ padding: 0 22px;}
+    .hero-top{ grid-template-columns: 1fr;}
+    .hero-meta-right{ text-align: left;}
+    .hero-bottom{ flex-direction: column; gap: 18px; align-items:flex-start;}
+    .hero-shape{ right: -300px; opacity:.5;}
+  }
+
+  /* ============================================================
+     SECTION
+     ============================================================ */
+  section{ padding: 140px 0; position: relative;}
+  @media (max-width: 720px){ section{ padding: 90px 0;}}
+
+  .section-num{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--grey-65);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .section-num .red-tag{
+    background: var(--red);
+    color: var(--paper);
+    padding: 4px 10px;
+    letter-spacing: .15em;
+  }
+
+  h2.section-title{
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(38px, 5.8vw, 80px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin-bottom: 32px;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+  }
+  h2.section-title em{ font-style: italic; color: var(--red); font-weight: 400;}
+
+  .section-lede{
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 720px;
+  }
+
+  /* ============================================================
+     FOREWORD
+     ============================================================ */
+  .foreword{ background: var(--paper); position: relative;}
+  .foreword::before{
+    content:'';
+    position: absolute;
+    top:0; left:0; right:0;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .foreword-grid{
+    display: grid;
+    grid-template-columns: 1.2fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  @media (max-width: 900px){ .foreword-grid{ grid-template-columns: 1fr; gap: 40px;}}
+
+  .foreword-aside{
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+  }
+  .foreword-aside-label{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .foreword-aside-name{
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .foreword-aside-role{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--grey-65);
+  }
+  .foreword-aside-email{
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    margin-top: 14px;
+    display: block;
+  }
+
+  .foreword-body p{
+    font-family: var(--display);
+    font-size: 26px;
+    line-height: 1.4;
+    font-weight: 300;
+    margin-bottom: 22px;
+    font-variation-settings: "opsz" 36, "SOFT" 30;
+  }
+  .foreword-body p:first-child::first-letter{
+    font-family: var(--display);
+    font-size: 76px;
+    font-weight: 400;
+    float: left;
+    line-height: .85;
+    margin-right: 10px;
+    margin-top: 6px;
+    color: var(--red);
+  }
+  .foreword-sign{
+    margin-top: 36px;
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink);
+  }
+  .foreword-sign::before{
+    content:'';
+    display:block;
+    width: 60px;
+    height:1px;
+    background: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  /* ============================================================
+     BRIEF
+     ============================================================ */
+  .brief-bg{
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .brief-bg .section-num{ color: rgba(255,255,255,.5);}
+  .brief-bg .section-lede{ color: rgba(255,255,255,.7);}
+
+  .brief-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-top: 60px;
+  }
+  @media (max-width: 900px){ .brief-grid{ grid-template-columns: repeat(2, 1fr);}}
+  @media (max-width: 540px){ .brief-grid{ grid-template-columns: 1fr;}}
+
+  .brief-card{
+    padding: 28px 22px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.02);
+    border-radius: 2px;
+    transition: all .4s cubic-bezier(.2,.7,.2,1);
+    cursor: default;
+  }
+  .brief-card:hover{
+    background: rgba(227,0,30,.06);
+    border-color: var(--red);
+    transform: translateY(-4px);
+  }
+  .brief-card-num{
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: .2em;
+    margin-bottom: 18px;
+  }
+  .brief-card-title{
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .brief-card-text{
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(255,255,255,.65);
+  }
+
+  .brief-quote{
+    margin-top: 70px;
+    padding: 40px 0;
+    border-top: 1px solid rgba(255,255,255,.12);
+    border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+  .brief-quote p{
+    font-family: var(--display);
+    font-style: italic;
+    font-size: clamp(22px, 3.2vw, 36px);
+    line-height: 1.35;
+    font-weight: 300;
+    max-width: 880px;
+    font-variation-settings: "opsz" 72, "SOFT" 50;
+  }
+  .brief-quote cite{
+    display: block;
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    font-style: normal;
+  }
+
+  /* ============================================================
+     CURRENT STATE
+     ============================================================ */
+  .audit-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+  @media (max-width: 900px){ .audit-grid{ grid-template-columns: 1fr; gap: 40px;}}
+
+  .audit-block h4{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .audit-list{
+    list-style: none;
+  }
+  .audit-list li{
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .audit-list li .marker{
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--grey-65);
+    letter-spacing: .12em;
+  }
+  .audit-list .check{ color: #2d6a4f;}
+  .audit-list .gap{ color: var(--red);}
+
+  /* ============================================================
+     STRATEGY
+     ============================================================ */
+  .strategy-bg{ background: var(--paper-warm);}
+
+  .arch-models{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 900px){ .arch-models{ grid-template-columns: 1fr;}}
+
+  .arch-model{
+    background: var(--paper);
+    padding: 36px 28px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    position: relative;
+    transition: all .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .arch-model.recommended{
+    border-color: var(--red);
+    border-width: 2px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .arch-model.recommended::before{
+    content: 'Our recommendation';
+    position: absolute;
+    top: -12px;
+    left: 28px;
+    background: var(--red);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+  .arch-model-name{
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  .arch-model-sub{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--grey-65);
+    margin-bottom: 28px;
+  }
+  .arch-model.recommended .arch-model-sub{ color: rgba(255,255,255,.5);}
+
+  .arch-diagram{
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .arch-diagram svg{ width: 100%; height: 100%;}
+
+  .arch-model-text{
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  .arch-model.recommended .arch-model-text{ color: rgba(255,255,255,.75);}
+
+  .arch-examples{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--grey-65);
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .arch-model.recommended .arch-examples{ color: rgba(255,255,255,.5); border-color: rgba(255,255,255,.15);}
+
+  .pull-quote{
+    margin-top: 50px;
+    padding: 24px 28px;
+    background: var(--paper);
+    border-left: 3px solid var(--red);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 880px;
+  }
+
+  /* ============================================================
+     STORYLINE
+     ============================================================ */
+  .storyline{
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .storyline-mark{
+    position: absolute;
+    top: -100px;
+    right: -50px;
+    width: 600px;
+    opacity: .04;
+    pointer-events:none;
+  }
+
+  .story-essence{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  @media (max-width: 900px){ .story-essence{ grid-template-columns: 1fr; gap: 40px;}}
+
+  .story-headline{
+    font-family: var(--display);
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: .95;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+  }
+  .story-headline em{ font-style: italic; color: var(--red);}
+  .story-headline .div{ display: block;}
+
+  .story-side h5{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+  .story-side p{
+    font-size: 17px;
+    line-height: 1.55;
+    color: rgba(255,255,255,.78);
+    margin-bottom: 16px;
+  }
+
+  .essence-pillars{
+    margin-top: 70px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.12);
+  }
+  @media (max-width: 900px){ .essence-pillars{ grid-template-columns: 1fr 1fr;}}
+  @media (max-width: 540px){ .essence-pillars{ grid-template-columns: 1fr;}}
+
+  .essence-pillar{
+    background: var(--ink);
+    padding: 36px 28px;
+    transition: background .4s ease;
+  }
+  .essence-pillar:hover{ background: var(--ink-soft);}
+  .essence-pillar-num{
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 200;
+    color: var(--red);
+    margin-bottom: 22px;
+  }
+  .essence-pillar-word{
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .essence-pillar-text{
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(255,255,255,.6);
+  }
+
+  /* ============================================================
+     LOGO SYSTEM
+     ============================================================ */
+  .logo-system-bg{ background: var(--paper);}
+
+  .logo-master{
+    margin-top: 70px;
+    text-align: center;
+    padding: 80px 40px;
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    position: relative;
+  }
+  .logo-master::before{
+    content: 'Master Brand';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--paper);
+    padding: 0 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .logo-master svg{ height: 90px; width: auto;}
+  .logo-master-note{
+    margin-top: 24px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--grey-65);
+  }
+
+  .subbrand-grid{
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 900px){ .subbrand-grid{ grid-template-columns: 1fr 1fr;}}
+  @media (max-width: 540px){ .subbrand-grid{ grid-template-columns: 1fr;}}
+
+  .subbrand{
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    padding: 32px 22px;
+    text-align: center;
+    transition: all .4s cubic-bezier(.2,.7,.2,1);
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .subbrand::before{
+    content:'';
+    position: absolute;
+    top:0; left:0; right:0;
+    height: 3px;
+    background: var(--accent, var(--red));
+  }
+  .subbrand:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(0,0,0,.06);
+  }
+
+  .subbrand svg{
+    height: 56px;
+    width: auto;
+    margin-bottom: 22px;
+  }
+  .subbrand-name{
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 6px;
+  }
+  .subbrand-tag{
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent, var(--red));
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .subbrand-desc{
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--grey-65);
+  }
+  .subbrand-swatch{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 6px 10px;
+    background: var(--paper);
+    border-radius: 1px;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .subbrand-swatch .chip{
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent, var(--red));
+  }
+
+  /* ============================================================
+     MATRIX
+     ============================================================ */
+  .matrix-bg{ background: var(--paper-warm);}
+
+  .matrix-wrap{
+    margin-top: 60px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .matrix-row{
+    display: grid;
+    grid-template-columns: 1.2fr 1.4fr 1.4fr 1.4fr 1.4fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .matrix-row:last-child{ border-bottom: none;}
+  .matrix-row.head{
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .matrix-cell{
+    padding: 18px 16px;
+    border-right: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .matrix-row.head .matrix-cell{ border-color: rgba(255,255,255,.12);}
+  .matrix-cell:last-child{ border-right: none;}
+  .matrix-cell.label{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--red);
+    background: var(--paper-warm);
+  }
+  .matrix-row.head .matrix-cell{
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 400;
+  }
+  .matrix-row.head .matrix-cell small{
+    display: block;
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    margin-top: 4px;
+  }
+  /* color chips in accent row */
+  .accent-chip{ display: inline-flex; align-items: center; gap: 8px;}
+  .accent-chip .dot{ width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;}
+
+  @media (max-width: 900px){
+    .matrix-wrap{ overflow-x: auto;}
+    .matrix-row{ min-width: 880px;}
+  }
+
+  /* ============================================================
+     FUNNEL
+     ============================================================ */
+  .funnel-bg{ background: var(--paper); }
+
+  .funnel-wrap{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  @media (max-width: 900px){ .funnel-wrap{ grid-template-columns: 1fr; gap: 40px;}}
+
+  .funnel-stages{
+    display:flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .funnel-stage{
+    background: var(--paper-warm);
+    border: 1px solid var(--line);
+    padding: 18px 24px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: center;
+    transition: all .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .funnel-stage:hover{ background: var(--ink); color: var(--paper); border-color: var(--ink);}
+  .funnel-stage:hover .fs-num{ color: var(--red);}
+  .funnel-stage:hover .fs-pct{ color: var(--red);}
+  .funnel-stage:hover .fs-desc{ color: rgba(255,255,255,.7);}
+
+  .fs-num{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+  .fs-title{
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 3px;
+  }
+  .fs-desc{
+    font-size: 12px;
+    color: var(--grey-65);
+    transition: color .4s;
+  }
+  .fs-pct{
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--red);
+  }
+
+  .funnel-stage:nth-child(1){ margin: 0 0%; }
+  .funnel-stage:nth-child(2){ margin: 0 5%; }
+  .funnel-stage:nth-child(3){ margin: 0 11%; }
+  .funnel-stage:nth-child(4){ margin: 0 18%; }
+  .funnel-stage:nth-child(5){ margin: 0 26%; }
+
+  @media (max-width: 720px){
+    .funnel-stage:nth-child(n){ margin: 0;}
+  }
+
+  .funnel-side h5{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .funnel-side h3{
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .funnel-side p{
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* ============================================================
+     TRUST
+     ============================================================ */
+  .trust-bg{ background: var(--paper-warm);}
+
+  .trust-grid{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  @media (max-width: 900px){ .trust-grid{ grid-template-columns: 1fr 1fr;}}
+  @media (max-width: 540px){ .trust-grid{ grid-template-columns: 1fr;}}
+
+  .trust-pillar{
+    padding: 32px 22px;
+    border-right: 1px solid var(--line);
+    position: relative;
+    background: var(--paper);
+    transition: all .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .trust-pillar:last-child{ border-right: none;}
+  @media (max-width: 900px){
+    .trust-pillar{ border-right: none; border-bottom: 1px solid var(--line);}
+  }
+
+  .trust-pillar:hover{ background: var(--red); color: var(--paper);}
+  .trust-pillar:hover .tp-icon{ filter: brightness(0) invert(1);}
+  .trust-pillar:hover .tp-text, .trust-pillar:hover .tp-num{ color: rgba(255,255,255,.85);}
+
+  .tp-num{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    transition: color .4s;
+  }
+  .tp-icon{
+    width: 32px;
+    height: 32px;
+    margin-bottom: 16px;
+    transition: filter .4s;
+  }
+  .tp-title{
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .tp-text{
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--grey-65);
+    transition: color .4s;
+  }
+
+  /* ============================================================
+     TIMELINE
+     ============================================================ */
+  .timeline-bg{ background: var(--ink); color: var(--paper);}
+  .timeline-bg .section-num{ color: rgba(255,255,255,.5);}
+  .timeline-bg .section-lede{ color: rgba(255,255,255,.7);}
+
+  .timeline-wrap{
+    margin-top: 60px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+  }
+
+  .timeline-axis{
+    display: grid;
+    grid-template-columns: 200px repeat(8, 1fr);
+    gap: 4px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: rgba(255,255,255,.5);
+    text-transform: uppercase;
+    min-width: 900px;
+  }
+  .timeline-axis div{ text-align: center;}
+  .timeline-axis .head{ text-align: left; padding-left: 0;}
+
+  .timeline-row{
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    min-width: 900px;
+  }
+  .timeline-label{
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .timeline-label small{
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: rgba(255,255,255,.45);
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-style: normal;
+  }
+  .timeline-bar{
+    height: 28px;
+    background: rgba(255,255,255,.04);
+    position: relative;
+    border-radius: 1px;
+  }
+  .timeline-bar .fill{
+    position: absolute;
+    height: 100%;
+    background: var(--red);
+    border-radius: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 24px rgba(227,0,30,.3);
+    transition: all .4s;
+  }
+  .timeline-bar .fill:hover{ background: #ff1a35;}
+  .timeline-bar .fill.muted{ background: rgba(227,0,30,.45);}
+  .timeline-bar .fill.outline{ background: transparent; border: 1px solid var(--red); color: var(--red);}
+
+  .timeline-milestones{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 900px){ .timeline-milestones{ grid-template-columns: 1fr 1fr;}}
+  @media (max-width: 540px){ .timeline-milestones{ grid-template-columns: 1fr;}}
+
+  .milestone{
+    border-top: 1px solid var(--red);
+    padding-top: 22px;
+  }
+  .milestone-week{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .milestone-title{
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .milestone-desc{
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255,255,255,.6);
+  }
+
+  /* ============================================================
+     INVESTMENT — single tier
+     ============================================================ */
+  .invest-bg{ background: var(--paper);}
+
+  .invest-card{
+    margin-top: 60px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 60px 56px;
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  @media (max-width: 900px){
+    .invest-card{ grid-template-columns: 1fr; gap: 40px; padding: 40px 30px;}
+  }
+
+  .invest-card::before{
+    content:'';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(227,0,30,.25), transparent 70%);
+    pointer-events: none;
+  }
+
+  .invest-left{ position: relative; z-index: 1;}
+
+  .invest-num{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .25em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .invest-name{
+    font-family: var(--display);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .invest-tagline{
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(255,255,255,.65);
+    margin-bottom: 36px;
+  }
+
+  .invest-price{
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .invest-price .currency{
+    font-family: var(--mono);
+    font-size: 16px;
+    letter-spacing: .12em;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .invest-price .figure{
+    font-family: var(--display);
+    font-size: clamp(64px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--paper);
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+  }
+  .invest-foot{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    line-height: 1.7;
+  }
+  .invest-foot strong{ color: var(--paper); font-weight: 500;}
+
+  .invest-right{ position: relative; z-index: 1;}
+  .invest-right h5{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 22px;
+  }
+  .invest-list{
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .invest-list li{
+    padding: 13px 0;
+    border-bottom: 1px dashed rgba(255,255,255,.15);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    color: rgba(255,255,255,.85);
+  }
+  .invest-list li::before{
+    content: '+';
+    color: var(--red);
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+  .invest-list li:last-child{ border-bottom: none;}
+
+  .invest-note{
+    margin-top: 36px;
+    padding: 22px 26px;
+    background: var(--paper-warm);
+    border-left: 3px solid var(--red);
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 920px;
+  }
+
+  /* ============================================================
+     PRICING LOCK SCREEN
+     ============================================================ */
+  .invest-card-wrapper{
+    position: relative;
+    margin-top: 60px;
+  }
+  .invest-card-wrapper .invest-card{
+    margin-top: 0;
+    transition: filter .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .invest-card-wrapper.locked .invest-card{
+    filter: blur(18px) saturate(.6);
+    transform: scale(.985);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .invest-lock{
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(12,12,13, 0.74);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: opacity .7s cubic-bezier(.2,.7,.2,1);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .invest-card-wrapper.locked .invest-lock{
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .invest-lock::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 22px,
+      rgba(227,0,30,0.045) 22px,
+      rgba(227,0,30,0.045) 23px
+    );
+    pointer-events: none;
+  }
+  .invest-lock::after{
+    content: '';
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(255,255,255,.08);
+    pointer-events: none;
+  }
+  @media (max-width: 720px){
+    .invest-lock::after{ inset: 14px;}
+  }
+
+  .invest-lock-inner{
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 480px;
+    padding: 40px;
+  }
+  @media (max-width: 720px){ .invest-lock-inner{ padding: 24px;}}
+
+  .lock-eyebrow{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .lock-eyebrow .pip{
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--red);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  .lock-icon{
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 24px;
+    color: var(--red);
+    display: block;
+  }
+
+  .lock-title{
+    font-family: var(--display);
+    font-size: clamp(32px, 4.8vw, 52px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--paper);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+  }
+  .lock-title em{
+    font-style: italic;
+    color: var(--red);
+    font-weight: 400;
+  }
+
+  .lock-sub{
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 32px;
+  }
+
+  .lock-btn{
+    background: var(--red);
+    color: var(--paper);
+    border: none;
+    padding: 14px 28px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all .3s ease;
+    font-weight: 500;
+  }
+  .lock-btn:hover{
+    background: var(--paper);
+    color: var(--red);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(227,0,30,0.28);
+  }
+  .lock-btn .arrow{ transition: transform .3s ease;}
+  .lock-btn:hover .arrow{ transform: translateX(5px);}
+
+  /* ============================================================
+     WHY
+     ============================================================ */
+  .why-bg{ background: var(--paper-warm);}
+
+  .why-stats{
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  @media (max-width: 900px){ .why-stats{ grid-template-columns: 1fr 1fr;}}
+
+  .why-stat{
+    padding: 36px 24px;
+    border-right: 1px solid var(--line);
+    text-align: left;
+  }
+  .why-stat:last-child{ border-right: none;}
+  @media (max-width: 900px){
+    .why-stat:nth-child(2n){ border-right: none;}
+    .why-stat:nth-child(1), .why-stat:nth-child(2){ border-bottom: 1px solid var(--line);}
+  }
+
+  .why-stat-num{
+    font-family: var(--display);
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1;
+    color: var(--red);
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .why-stat-num em{ font-style: italic;}
+  .why-stat-label{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .why-clients{
+    margin-top: 70px;
+  }
+  .why-clients-label{
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--grey-65);
+    margin-bottom: 24px;
+  }
+  .marquee{
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  .marquee-track{
+    display: flex;
+    gap: 60px;
+    animation: scroll 35s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+  @keyframes scroll{
+    from{ transform: translateX(0);}
+    to{ transform: translateX(-50%);}
+  }
+  .marquee-item{
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--ink);
+    font-style: italic;
+  }
+  .marquee-item .dot{
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--red);
+    margin-left: 60px;
+    vertical-align: middle;
+  }
+
+  /* ============================================================
+     CLOSING
+     ============================================================ */
+  .closing{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 140px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-shape{
+    position: absolute;
+    left: -200px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 800px;
+    opacity: .06;
+    pointer-events: none;
+  }
+
+  .closing-content{
+    position: relative;
+    z-index: 2;
+  }
+  .closing-eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 28px;
+  }
+  .closing h2{
+    font-family: var(--display);
+    font-size: clamp(48px, 8vw, 128px);
+    font-weight: 300;
+    line-height: .95;
+    letter-spacing: -0.025em;
+    margin-bottom: 36px;
+    max-width: 1000px;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+  }
+  .closing h2 em{ color: var(--red); font-style: italic;}
+  .closing p.big{
+    font-family: var(--display);
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.4;
+    font-weight: 300;
+    max-width: 720px;
+    color: rgba(255,255,255,.8);
+    margin-bottom: 56px;
+  }
+
+  .cta-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 80px;
+  }
+  @media (max-width: 720px){ .cta-grid{ grid-template-columns: 1fr;}}
+
+  .cta-card{
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.02);
+    transition: all .4s cubic-bezier(.2,.7,.2,1);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .cta-card:hover{
+    background: var(--red);
+    border-color: var(--red);
+    transform: translateY(-4px);
+  }
+  .cta-card-num{
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .2em;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    transition: color .4s;
+  }
+  .cta-card:hover .cta-card-num{ color: rgba(255,255,255,.8);}
+  .cta-card-title{
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .cta-card-text{
+    font-size: 14px;
+    color: rgba(255,255,255,.6);
+    transition: color .4s;
+  }
+  .cta-card:hover .cta-card-text{ color: rgba(255,255,255,.85);}
+
+  .footer-meta{
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+  }
+  @media (max-width: 720px){ .footer-meta{ grid-template-columns: 1fr;}}
+  .footer-meta strong{ display: block; color: var(--paper); margin-bottom: 6px; font-weight: 500;}
+
+  /* ============================================================
+     REVEAL
+     ============================================================ */
+  .reveal{
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{ opacity: 1; transform: translateY(0);}
+  .reveal.d1{ transition-delay: .1s;}
+  .reveal.d2{ transition-delay: .2s;}
+  .reveal.d3{ transition-delay: .3s;}
+  .reveal.d4{ transition-delay: .4s;}
+  .reveal.d5{ transition-delay: .5s;}
+
+  .progress{
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--red);
+    z-index: 200;
+    width: 0;
+    transition: width .1s;
+  }
+</style>
+</head>
+<body>
+
+<!-- Goldenflitch wordmark sprite (referenced via <use href="#gfLogo">) -->
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true" focusable="false">
+  <symbol id="gfLogo" viewBox="0 0 116 22">
+    <path d="M 9.379 5.151 L 11.686 5.151 L 11.686 15.645 C 11.686 17.336 11.109 18.746 9.956 19.873 C 8.828 21.026 7.444 21.603 5.804 21.603 C 3.729 21.603 1.948 20.796 0.461 19.181 L 0.308 18.951 L 1.96 17.298 L 2.153 17.567 C 2.563 18.156 3.126 18.592 3.844 18.874 C 4.561 19.156 5.215 19.297 5.804 19.297 C 6.829 19.297 7.675 18.951 8.341 18.259 C 9.033 17.567 9.379 16.696 9.379 15.645 L 9.379 15.107 C 8.38 15.876 7.214 16.26 5.881 16.26 C 4.241 16.26 2.845 15.709 1.691 14.607 C 0.564 13.505 0 12.16 0 10.571 C 0 8.982 0.564 7.637 1.691 6.535 C 2.845 5.433 4.241 4.882 5.881 4.882 C 7.214 4.882 8.38 5.266 9.379 6.035 Z M 5.881 7.188 C 4.882 7.188 4.036 7.521 3.344 8.188 C 2.652 8.854 2.306 9.648 2.306 10.571 C 2.306 11.493 2.652 12.288 3.344 12.954 C 4.036 13.62 4.882 13.954 5.881 13.954 C 6.753 13.954 7.508 13.697 8.149 13.185 C 8.79 12.647 9.2 12.006 9.379 11.263 L 9.379 9.879 C 9.2 9.11 8.79 8.469 8.149 7.957 C 7.508 7.444 6.753 7.188 5.881 7.188 Z"/>
+    <path d="M 21.206 8.188 C 20.566 7.521 19.746 7.188 18.746 7.188 C 17.747 7.188 16.914 7.521 16.248 8.188 C 15.607 8.854 15.287 9.648 15.287 10.571 C 15.287 11.493 15.607 12.288 16.248 12.954 C 16.914 13.62 17.747 13.954 18.746 13.954 C 19.746 13.954 20.566 13.62 21.206 12.954 C 21.873 12.288 22.206 11.493 22.206 10.571 C 22.206 9.648 21.873 8.854 21.206 8.188 Z M 22.821 14.607 C 21.719 15.709 20.361 16.26 18.746 16.26 C 17.132 16.26 15.761 15.709 14.633 14.607 C 13.531 13.505 12.98 12.16 12.98 10.571 C 12.98 8.982 13.531 7.637 14.633 6.535 C 15.761 5.433 17.132 4.882 18.746 4.882 C 20.361 4.882 21.719 5.433 22.821 6.535 C 23.948 7.637 24.512 8.982 24.512 10.571 C 24.512 12.16 23.948 13.505 22.821 14.607 Z"/>
+    <path d="M 25.807 15.952 L 25.807 0.192 L 28.113 0.192 L 28.113 15.952 Z"/>
+    <path d="M 38.595 11.762 L 38.595 9.379 C 38.313 8.713 37.877 8.188 37.288 7.803 C 36.698 7.393 36.019 7.188 35.25 7.188 C 34.251 7.188 33.405 7.521 32.713 8.188 C 32.021 8.854 31.676 9.648 31.676 10.571 C 31.676 11.493 32.021 12.288 32.713 12.954 C 33.405 13.62 34.251 13.954 35.25 13.954 C 36.019 13.954 36.698 13.749 37.288 13.339 C 37.903 12.928 38.338 12.403 38.595 11.762 Z M 38.595 0.192 L 40.901 0.192 L 40.901 15.952 L 38.595 15.952 L 38.595 15.222 C 37.57 15.914 36.455 16.26 35.25 16.26 C 33.61 16.26 32.214 15.709 31.061 14.607 C 29.933 13.505 29.369 12.16 29.369 10.571 C 29.369 8.982 29.933 7.637 31.061 6.535 C 32.214 5.433 33.61 4.882 35.25 4.882 C 36.455 4.882 37.57 5.228 38.595 5.92 Z"/>
+    <path d="M 53.112 13.954 L 52.959 14.146 C 51.703 15.555 50.14 16.26 48.269 16.26 C 46.603 16.26 45.168 15.722 43.964 14.645 C 42.785 13.569 42.196 12.211 42.196 10.571 C 42.196 8.982 42.721 7.637 43.772 6.535 C 44.848 5.433 46.206 4.882 47.846 4.882 C 49.486 4.882 50.806 5.407 51.805 6.458 C 52.831 7.483 53.343 8.867 53.343 10.609 L 53.343 11.493 L 44.579 11.493 C 44.784 12.262 45.22 12.864 45.886 13.3 C 46.578 13.736 47.372 13.954 48.269 13.954 C 49.576 13.954 50.575 13.492 51.267 12.57 L 51.46 12.301 Z M 44.733 9.187 L 50.806 9.187 C 50.678 8.649 50.332 8.188 49.768 7.803 C 49.23 7.393 48.589 7.188 47.846 7.188 C 46.36 7.188 45.322 7.854 44.733 9.187 Z"/>
+    <path d="M 54.638 15.952 L 54.638 5.151 L 56.944 5.151 L 56.944 6.266 C 57.943 5.471 59.058 5.074 60.288 5.074 C 61.903 5.074 63.197 5.612 64.171 6.688 C 65.144 7.765 65.631 9.097 65.631 10.686 L 65.631 15.952 L 63.325 15.952 L 63.325 10.763 C 63.325 9.789 63.056 8.982 62.518 8.341 C 62.005 7.701 61.262 7.38 60.288 7.38 C 59.391 7.38 58.635 7.662 58.02 8.226 C 57.431 8.764 57.072 9.456 56.944 10.302 L 56.944 15.952 Z"/>
+    <path d="M 70.962 7.457 L 70.962 15.952 L 68.656 15.952 L 68.656 7.457 L 66.888 7.457 L 66.888 5.151 L 68.656 5.151 L 68.656 3.959 C 68.656 2.883 69.04 1.96 69.809 1.192 C 70.578 0.397 71.513 0 72.615 0 C 73.717 0 74.678 0.41 75.498 1.23 L 75.729 1.461 L 74.037 3.037 L 73.807 2.845 C 73.448 2.486 73.051 2.306 72.615 2.306 C 72.128 2.306 71.731 2.473 71.423 2.806 C 71.116 3.114 70.962 3.498 70.962 3.959 L 70.962 5.151 L 74.191 5.151 L 74.191 7.457 Z"/>
+    <path d="M 76.331 15.952 L 76.331 0.192 L 78.638 0.192 L 78.638 15.952 Z"/>
+    <path d="M 83.046 4.113 C 82.713 4.446 82.328 4.613 81.893 4.613 C 81.457 4.613 81.073 4.446 80.74 4.113 C 80.432 3.78 80.278 3.395 80.278 2.96 C 80.278 2.524 80.432 2.153 80.74 1.845 C 81.073 1.512 81.457 1.345 81.893 1.345 C 82.328 1.345 82.713 1.512 83.046 1.845 C 83.379 2.153 83.546 2.524 83.546 2.96 C 83.546 3.395 83.379 3.78 83.046 4.113 Z M 80.74 15.952 L 80.74 5.92 L 83.046 5.92 L 83.046 15.952 Z"/>
+    <path d="M 90.683 13.646 L 92.336 13.646 L 92.336 15.952 L 90.683 15.952 C 89.581 15.952 88.646 15.594 87.877 14.876 C 87.108 14.158 86.724 13.287 86.724 12.262 L 86.724 7.457 L 84.802 7.457 L 84.802 5.151 L 86.724 5.151 L 86.724 2.076 L 89.03 2.076 L 89.03 5.151 L 92.413 5.151 L 92.413 7.457 L 89.03 7.457 L 89.03 12.147 C 89.03 12.582 89.184 12.941 89.492 13.223 C 89.799 13.505 90.196 13.646 90.683 13.646 Z"/>
+    <path d="M 103.586 14.261 L 103.356 14.492 C 102.228 15.671 100.832 16.26 99.166 16.26 C 97.526 16.26 96.129 15.709 94.976 14.607 C 93.848 13.505 93.285 12.16 93.285 10.571 C 93.285 8.982 93.848 7.637 94.976 6.535 C 96.129 5.433 97.526 4.882 99.166 4.882 C 100.832 4.882 102.228 5.471 103.356 6.65 L 103.586 6.881 L 101.934 8.495 L 101.741 8.303 C 101.049 7.56 100.191 7.188 99.166 7.188 C 98.166 7.188 97.321 7.521 96.629 8.188 C 95.937 8.854 95.591 9.648 95.591 10.571 C 95.591 11.493 95.937 12.288 96.629 12.954 C 97.321 13.62 98.166 13.954 99.166 13.954 C 100.191 13.954 101.049 13.582 101.741 12.839 L 101.934 12.647 Z"/>
+    <path d="M 104.727 15.952 L 104.727 0.192 L 107.034 0.192 L 107.034 6.227 C 108.033 5.433 109.148 5.036 110.378 5.036 C 111.992 5.036 113.286 5.574 114.26 6.65 C 115.234 7.726 115.721 9.059 115.721 10.648 L 115.721 15.952 L 113.415 15.952 L 113.415 10.725 C 113.415 9.751 113.146 8.944 112.607 8.303 C 112.095 7.662 111.352 7.342 110.378 7.342 C 109.481 7.342 108.725 7.624 108.11 8.188 C 107.521 8.726 107.162 9.418 107.034 10.263 L 107.034 15.952 Z"/>
+  </symbol>
+</svg>
+
+<div class="progress" id="progress"></div>
+
+<div class="meta-bar">
+  <div><span class="dot"></span><svg class="gf-logo" aria-label="Goldenflitch Studios"><use href="#gfLogo"/></svg> &nbsp;·&nbsp; Confidential</div>
+  <div class="meta-right">A Proposal for Ada Group &nbsp;·&nbsp; v1.1 &nbsp;·&nbsp; May 2026</div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-shape" id="heroShape">
+    <svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e3001e" stop-opacity="0.9"/>
+          <stop offset="60%" stop-color="#820019" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#0c0c0d" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g transform="translate(450,450)">
+        <circle r="320" fill="url(#g1)"/>
+        <path d="M -180,-160 C -80,-260 80,-260 180,-160 C 280,-60 280,100 180,200 L 80,200 L 80,-60 C 80,-110 40,-150 0,-150 C -50,-150 -90,-110 -90,-60 L -90,200 L -200,200 L -200,-60 C -200,-130 -160,-180 -100,-200 Z"
+              fill="none" stroke="#e3001e" stroke-width="3" opacity="0.4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-top">
+    <div class="kicker"><span class="bar"></span>A Brand Proposal</div>
+    <div class="hero-meta-right">
+      <div>For &nbsp;<strong>Mr. Zuhair</strong></div>
+      <div>Ada Group &nbsp;·&nbsp; Holding</div>
+      <div>Ashgabat → Dubai → World</div>
+    </div>
+  </div>
+
+  <div class="hero-center wrap">
+    <div class="hero-eyebrow">One mark. Four frontiers.</div>
+    <h1 class="hero-title">
+      <span class="line"><span>One <em class="accent">Group.</em></span></span>
+      <span class="line"><span>Four Pillars.</span></span>
+      <span class="line"><span>Built to be <em class="accent">unmistakable.</em></span></span>
+    </h1>
+    <p class="hero-subtitle">A strategy, a story and a system for Ada to walk into Dubai — and the world — already knowing who it is.</p>
+  </div>
+
+  <div class="hero-bottom wrap">
+    <div class="hero-bottom-item">No. <strong>ADA / 2026 / 01</strong></div>
+    <div class="hero-bottom-item">From <strong style="display:block; margin-top:6px;"><svg class="gf-logo md" aria-label="Goldenflitch Studios"><use href="#gfLogo"/></svg></strong></div>
+    <div class="hero-bottom-item">By <strong>Harshad Bhardwaj</strong></div>
+  </div>
+
+  <div class="scroll-cue">Scroll to begin</div>
+</section>
+
+
+<!-- ============================================================
+     FOREWORD
+     ============================================================ -->
+<section class="foreword">
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">00</span> Foreword
+    </div>
+    <div class="foreword-grid">
+      <aside class="foreword-aside reveal d1">
+        <div class="foreword-aside-label">From the desk of</div>
+        <div class="foreword-aside-name">Harshad Bhardwaj</div>
+        <div class="foreword-aside-role">Head of Growth &amp; Strategy</div>
+        <div style="margin-top:14px; color: var(--ink);"><svg class="gf-logo md" aria-label="Goldenflitch Studios"><use href="#gfLogo"/></svg></div>
+        <a class="foreword-aside-email" href="mailto:harshad@goldenflitch.com">harshad@goldenflitch.com</a>
+      </aside>
+      <div class="foreword-body reveal d2">
+        <p>Zuhair — you're precise. You've already built Ada into something real. You don't need decoration. You need direction.</p>
+        <p>This is direction. Not moodboards. A strategy for stepping into Dubai as one coherent name.</p>
+        <p>What follows: the mark, the architecture, the story, the rollout, the price.</p>
+        <div class="foreword-sign">Harshad</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     BRIEF
+     ============================================================ -->
+<section class="brief-bg">
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">01</span> The Brief
+    </div>
+    <h2 class="section-title reveal d1">What <em>you</em> asked for.</h2>
+    <p class="section-lede reveal d2">Translated from our call into a working scope.</p>
+
+    <div class="brief-grid">
+      <div class="brief-card reveal d1">
+        <div class="brief-card-num">▶ 01</div>
+        <div class="brief-card-title">A new logo</div>
+        <div class="brief-card-text">Keep the name. Keep the red. A mark built for 2026.</div>
+      </div>
+      <div class="brief-card reveal d2">
+        <div class="brief-card-num">▶ 02</div>
+        <div class="brief-card-title">A holding identity</div>
+        <div class="brief-card-text">Ada is the parent. Four divisions under one mark.</div>
+      </div>
+      <div class="brief-card reveal d3">
+        <div class="brief-card-num">▶ 03</div>
+        <div class="brief-card-title">A story to lead with</div>
+        <div class="brief-card-text">One essence across very different customer sets.</div>
+      </div>
+      <div class="brief-card reveal d4">
+        <div class="brief-card-num">▶ 04</div>
+        <div class="brief-card-title">A launch plan</div>
+        <div class="brief-card-text">Phase 1 in four weeks. Then twelve months in Dubai.</div>
+      </div>
+    </div>
+
+    <div class="brief-quote reveal">
+      <p>“Same color, same name. Start with the logo. Then brand material, marketing material, website.”</p>
+      <cite>— Zuhair, Discovery Call · May 2026</cite>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CURRENT STATE
+     ============================================================ -->
+<section>
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">02</span> Where Ada Stands
+    </div>
+    <h2 class="section-title reveal d1">A foundation.<br/>Four blank floors above it.</h2>
+    <p class="section-lede reveal d2">Ada has a logo, a palette, a typeface. What's missing is an architecture for four sub-brands — and the surfaces to launch them.</p>
+
+    <div class="audit-grid">
+      <div class="audit-block reveal d2">
+        <h4>What you already have</h4>
+        <ul class="audit-list">
+          <li><span class="marker check">✓ Asset</span><span>A recognizable lowercase wordmark.</span></li>
+          <li><span class="marker check">✓ Asset</span><span>A clear red and grey palette.</span></li>
+          <li><span class="marker check">✓ Asset</span><span>Aktiv Grotesk as the type standard.</span></li>
+          <li><span class="marker check">✓ Asset</span><span>A bracket device for content framing.</span></li>
+          <li><span class="marker check">✓ Asset</span><span>A decade of operating credibility.</span></li>
+        </ul>
+      </div>
+      <div class="audit-block reveal d3">
+        <h4>What is missing</h4>
+        <ul class="audit-list">
+          <li><span class="marker gap">! Gap</span><span>No logic for how four divisions sit under Ada.</span></li>
+          <li><span class="marker gap">! Gap</span><span>Reads as one business, not a holding.</span></li>
+          <li><span class="marker gap">! Gap</span><span>No verbal identity or brand voice.</span></li>
+          <li><span class="marker gap">! Gap</span><span>No system for tenders, decks, signage.</span></li>
+          <li><span class="marker gap">! Gap</span><span>No website or sales surface.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     STRATEGY
+     ============================================================ -->
+<section class="strategy-bg">
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">03</span> The Strategic Question
+    </div>
+    <h2 class="section-title reveal d1">How should four businesses<br/>share <em>one</em> name?</h2>
+    <p class="section-lede reveal d2">Three models. We recommend one.</p>
+
+    <div class="arch-models">
+      <div class="arch-model reveal d1">
+        <div class="arch-diagram">
+          <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="40" y="10" width="120" height="22" rx="2"/>
+              <rect x="10" y="80" width="40" height="22" rx="2"/>
+              <rect x="58" y="80" width="40" height="22" rx="2"/>
+              <rect x="106" y="80" width="40" height="22" rx="2"/>
+              <rect x="154" y="80" width="40" height="22" rx="2"/>
+              <line x1="100" y1="32" x2="100" y2="55"/>
+              <line x1="30" y1="55" x2="174" y2="55"/>
+              <line x1="30" y1="55" x2="30" y2="80"/>
+              <line x1="78" y1="55" x2="78" y2="80"/>
+              <line x1="126" y1="55" x2="126" y2="80"/>
+              <line x1="174" y1="55" x2="174" y2="80"/>
+            </g>
+            <text x="100" y="24" text-anchor="middle" font-family="Manrope" font-size="8" font-weight="600" fill="currentColor">PARENT</text>
+            <text x="30" y="95" text-anchor="middle" font-family="Manrope" font-size="6" fill="currentColor">BRAND A</text>
+            <text x="78" y="95" text-anchor="middle" font-family="Manrope" font-size="6" fill="currentColor">BRAND B</text>
+            <text x="126" y="95" text-anchor="middle" font-family="Manrope" font-size="6" fill="currentColor">BRAND C</text>
+            <text x="174" y="95" text-anchor="middle" font-family="Manrope" font-size="6" fill="currentColor">BRAND D</text>
+          </svg>
+        </div>
+        <div class="arch-model-name">House of Brands</div>
+        <div class="arch-model-sub">Independent identities</div>
+        <p class="arch-model-text">Each division gets its own name. Best for unrelated industries. Triples your marketing spend.</p>
+        <div class="arch-examples">P&amp;G · Unilever · Tata</div>
+      </div>
+
+      <div class="arch-model recommended reveal d2">
+        <div class="arch-diagram" style="color: var(--paper);">
+          <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="currentColor" stroke-width="1.4">
+              <rect x="60" y="10" width="80" height="22" rx="2" fill="#e3001e" stroke="#e3001e"/>
+              <rect x="6" y="80" width="42" height="22" rx="2"/>
+              <rect x="54" y="80" width="42" height="22" rx="2"/>
+              <rect x="104" y="80" width="42" height="22" rx="2"/>
+              <rect x="152" y="80" width="42" height="22" rx="2"/>
+              <line x1="100" y1="32" x2="100" y2="55"/>
+              <line x1="27" y1="55" x2="173" y2="55"/>
+              <line x1="27" y1="55" x2="27" y2="80"/>
+              <line x1="75" y1="55" x2="75" y2="80"/>
+              <line x1="125" y1="55" x2="125" y2="80"/>
+              <line x1="173" y1="55" x2="173" y2="80"/>
+            </g>
+            <text x="100" y="24" text-anchor="middle" font-family="Manrope" font-size="8" font-weight="700" fill="#fff">ADA</text>
+            <text x="27" y="95" text-anchor="middle" font-family="Manrope" font-size="6" fill="currentColor">ADATRADE</text>
+            <text x="75" y="95" text-anchor="middle" font-family="Manrope" font-size="5.5" fill="currentColor">ADACONSTR.</text>
+            <text x="125" y="95" text-anchor="middle" font-family="Manrope" font-size="5.5" fill="currentColor">ADAELECTR.</text>
+            <text x="173" y="95" text-anchor="middle" font-family="Manrope" font-size="5.5" fill="currentColor">ADACHEM.</text>
+          </svg>
+        </div>
+        <div class="arch-model-name">Branded House</div>
+        <div class="arch-model-sub">One master · four divisions</div>
+        <p class="arch-model-text">Ada is the brand. Trade, Construction, Electrical, Chemical are descriptors. One sale opens four doors.</p>
+        <div class="arch-examples">Virgin · FedEx · Siemens · L&amp;T</div>
+      </div>
+
+      <div class="arch-model reveal d3">
+        <div class="arch-diagram">
+          <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="currentColor" stroke-width="1.2">
+              <rect x="40" y="10" width="120" height="22" rx="2"/>
+              <rect x="10" y="80" width="40" height="22" rx="2" stroke-dasharray="2 2"/>
+              <rect x="58" y="80" width="40" height="22" rx="2" stroke-dasharray="2 2"/>
+              <rect x="106" y="80" width="40" height="22" rx="2" stroke-dasharray="2 2"/>
+              <rect x="154" y="80" width="40" height="22" rx="2" stroke-dasharray="2 2"/>
+              <line x1="100" y1="32" x2="100" y2="55"/>
+              <line x1="30" y1="55" x2="174" y2="55"/>
+              <line x1="30" y1="55" x2="30" y2="80"/>
+              <line x1="78" y1="55" x2="78" y2="80"/>
+              <line x1="126" y1="55" x2="126" y2="80"/>
+              <line x1="174" y1="55" x2="174" y2="80"/>
+            </g>
+            <text x="100" y="24" text-anchor="middle" font-family="Manrope" font-size="8" font-weight="600" fill="currentColor">ADA</text>
+            <text x="30" y="95" text-anchor="middle" font-family="Manrope" font-size="5.5" fill="currentColor">"by Ada"</text>
+            <text x="78" y="95" text-anchor="middle" font-family="Manrope" font-size="5.5" fill="currentColor">"by Ada"</text>
+            <text x="126" y="95" text-anchor="middle" font-family="Manrope" font-size="5.5" fill="currentColor">"by Ada"</text>
+            <text x="174" y="95" text-anchor="middle" font-family="Manrope" font-size="5.5" fill="currentColor">"by Ada"</text>
+          </svg>
+        </div>
+        <div class="arch-model-name">Endorsed Brands</div>
+        <div class="arch-model-sub">A signature, not a system</div>
+        <p class="arch-model-text">Each division stands alone with "by Ada". Useful when divisions need autonomy. Dilutes the master.</p>
+        <div class="arch-examples">Marriott · Nestlé · Sony</div>
+      </div>
+    </div>
+
+    <div class="pull-quote reveal">
+      Our recommendation: <strong>Branded House.</strong> Ada has a decade of equity in one name. Don't fragment it — compound it.
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     STORYLINE
+     ============================================================ -->
+<section class="storyline">
+  <div class="storyline-mark">
+    <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="300" cy="300" r="280" fill="none" stroke="#e3001e" stroke-width="1"/>
+      <circle cx="300" cy="300" r="220" fill="none" stroke="#e3001e" stroke-width="1"/>
+      <circle cx="300" cy="300" r="160" fill="none" stroke="#e3001e" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="section-num reveal" style="color: rgba(255,255,255,.5);">
+      <span class="red-tag">04</span> The Storyline
+    </div>
+    <h2 class="section-title reveal d1" style="color: var(--paper);">The story the market<br/>tells back to <em>you</em>.</h2>
+    <p class="section-lede reveal d2" style="color: rgba(255,255,255,.75);">One essence. Holds across four very different customers.</p>
+
+    <div class="story-essence">
+      <div class="reveal d1">
+        <div class="story-headline">
+          <span class="div">From the <em>steppes</em>.</span>
+          <span class="div">For the <em>world.</em></span>
+        </div>
+      </div>
+      <div class="story-side reveal d2">
+        <h5>Brand Essence</h5>
+        <p>Ada was forged where reliability is a contract, not a marketing word. Where a missed delivery means stalled rigs and broken trust.</p>
+        <p>That's the discipline we're exporting. Four divisions, one promise: show up, deliver, stand behind it.</p>
+      </div>
+    </div>
+
+    <div class="essence-pillars">
+      <div class="essence-pillar reveal d1">
+        <div class="essence-pillar-num">01</div>
+        <div class="essence-pillar-word">Grounded</div>
+        <div class="essence-pillar-text">A heritage that builds in extremes. Nothing theoretical.</div>
+      </div>
+      <div class="essence-pillar reveal d2">
+        <div class="essence-pillar-num">02</div>
+        <div class="essence-pillar-word">Integrated</div>
+        <div class="essence-pillar-text">Four capabilities. One point of accountability.</div>
+      </div>
+      <div class="essence-pillar reveal d3">
+        <div class="essence-pillar-num">03</div>
+        <div class="essence-pillar-word">Responsive</div>
+        <div class="essence-pillar-text">Decisions in days, not quarters.</div>
+      </div>
+      <div class="essence-pillar reveal d4">
+        <div class="essence-pillar-num">04</div>
+        <div class="essence-pillar-word">Outward</div>
+        <div class="essence-pillar-text">Built in Turkmenistan. Trusted in the Gulf. Indexed to the next site.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     LOGO SYSTEM — with differentiated sub-brand colours
+     ============================================================ -->
+<section class="logo-system-bg">
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">05</span> Logo System
+    </div>
+    <h2 class="section-title reveal d1">One mark.<br/><em>Four</em> ways to wear it.</h2>
+    <p class="section-lede reveal d2">Rebuild the master <strong>ada</strong> mark. Then design four lockups — each sharing the master's DNA, each carrying its own accent. Directional only; finals come in three concepts.</p>
+
+    <!-- Master logo -->
+    <div class="logo-master reveal d1">
+      <svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg">
+        <g>
+          <circle cx="55" cy="55" r="42" fill="none" stroke="#e3001e" stroke-width="6"/>
+          <path d="M 55,55 L 55,13" stroke="#e3001e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 75,55 Q 95,75 75,95" fill="none" stroke="#e3001e" stroke-width="6" stroke-linecap="round"/>
+          <text x="125" y="76" font-family="Fraunces" font-size="56" font-weight="400" fill="#0c0c0d" letter-spacing="-2">ada</text>
+        </g>
+      </svg>
+      <div class="logo-master-note">Concept direction · subject to refinement</div>
+    </div>
+
+    <!-- Sub-brand grid with differentiated accents -->
+    <div class="subbrand-grid">
+
+      <!-- TRADE — Master Red, primary -->
+      <div class="subbrand reveal d1" style="--accent: #e3001e;">
+        <svg viewBox="0 0 220 80" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <!-- master mark, all red -->
+            <circle cx="26" cy="40" r="20" fill="none" stroke="#e3001e" stroke-width="4"/>
+            <path d="M 26,40 L 26,20" stroke="#e3001e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 36,40 Q 46,50 36,60" fill="none" stroke="#e3001e" stroke-width="4" stroke-linecap="round"/>
+            <!-- wordmark -->
+            <text x="58" y="36" font-family="Fraunces" font-size="22" fill="#0c0c0d" letter-spacing="-0.5">ada</text>
+            <!-- accent bar -->
+            <rect x="58" y="44" width="22" height="2" fill="#e3001e"/>
+            <!-- division -->
+            <text x="86" y="51" font-family="Manrope" font-size="11" font-weight="700" fill="#e3001e" letter-spacing="1.5">TRADE</text>
+          </g>
+        </svg>
+        <div class="subbrand-name">adaTrade</div>
+        <div class="subbrand-tag">Global Sourcing</div>
+        <div class="subbrand-desc">Speed, reach, reliable execution across construction materials and industrial supply.</div>
+        <div class="subbrand-swatch"><span class="chip"></span>Master Red</div>
+      </div>
+
+      <!-- CONSTRUCTION — Concrete Grey accent -->
+      <div class="subbrand reveal d2" style="--accent: #5a5a5d;">
+        <svg viewBox="0 0 260 80" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <circle cx="26" cy="40" r="20" fill="none" stroke="#e3001e" stroke-width="4"/>
+            <path d="M 26,40 L 26,20" stroke="#e3001e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 36,40 Q 46,50 36,60" fill="none" stroke="#e3001e" stroke-width="4" stroke-linecap="round"/>
+            <text x="58" y="36" font-family="Fraunces" font-size="22" fill="#0c0c0d" letter-spacing="-0.5">ada</text>
+            <rect x="58" y="44" width="22" height="2" fill="#5a5a5d"/>
+            <text x="86" y="51" font-family="Manrope" font-size="11" font-weight="700" fill="#5a5a5d" letter-spacing="1.5">CONSTRUCTION</text>
+          </g>
+        </svg>
+        <div class="subbrand-name">adaConstruction</div>
+        <div class="subbrand-tag">Civil · EPC</div>
+        <div class="subbrand-desc">Turnkey delivery. Safety, engineering, modern methods at the core.</div>
+        <div class="subbrand-swatch"><span class="chip"></span>Concrete Grey</div>
+      </div>
+
+      <!-- ELECTRICAL — Voltage Yellow accent -->
+      <div class="subbrand reveal d3" style="--accent: #d99700;">
+        <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <circle cx="26" cy="40" r="20" fill="none" stroke="#e3001e" stroke-width="4"/>
+            <path d="M 26,40 L 26,20" stroke="#e3001e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 36,40 Q 46,50 36,60" fill="none" stroke="#e3001e" stroke-width="4" stroke-linecap="round"/>
+            <text x="58" y="36" font-family="Fraunces" font-size="22" fill="#0c0c0d" letter-spacing="-0.5">ada</text>
+            <rect x="58" y="44" width="22" height="2" fill="#d99700"/>
+            <text x="86" y="51" font-family="Manrope" font-size="11" font-weight="700" fill="#d99700" letter-spacing="1.5">ELECTRICAL</text>
+          </g>
+        </svg>
+        <div class="subbrand-name">adaElectrical</div>
+        <div class="subbrand-tag">Power · Energy Infra</div>
+        <div class="subbrand-desc">Supply, install, commission. Generators to substations.</div>
+        <div class="subbrand-swatch"><span class="chip"></span>Voltage Yellow</div>
+      </div>
+
+      <!-- CHEMICAL — Solvent Teal accent -->
+      <div class="subbrand reveal d4" style="--accent: #0a7e7a;">
+        <svg viewBox="0 0 240 80" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <circle cx="26" cy="40" r="20" fill="none" stroke="#e3001e" stroke-width="4"/>
+            <path d="M 26,40 L 26,20" stroke="#e3001e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M 36,40 Q 46,50 36,60" fill="none" stroke="#e3001e" stroke-width="4" stroke-linecap="round"/>
+            <text x="58" y="36" font-family="Fraunces" font-size="22" fill="#0c0c0d" letter-spacing="-0.5">ada</text>
+            <rect x="58" y="44" width="22" height="2" fill="#0a7e7a"/>
+            <text x="86" y="51" font-family="Manrope" font-size="11" font-weight="700" fill="#0a7e7a" letter-spacing="1.5">CHEMICAL</text>
+          </g>
+        </svg>
+        <div class="subbrand-name">adaChemical</div>
+        <div class="subbrand-tag">Oilfield · Industrial</div>
+        <div class="subbrand-desc">Specialty chemicals. Tailored to operational requirements.</div>
+        <div class="subbrand-swatch"><span class="chip"></span>Solvent Teal</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     MATRIX
+     ============================================================ -->
+<section class="matrix-bg">
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">06</span> Differentiation Matrix
+    </div>
+    <h2 class="section-title reveal d1">Same family.<br/>Different <em>room</em>.</h2>
+    <p class="section-lede reveal d2">Same mark. Same type. Different accent, voice and visual cue per division.</p>
+
+    <div class="matrix-wrap reveal d2">
+      <div class="matrix-row head">
+        <div class="matrix-cell"></div>
+        <div class="matrix-cell">adaTrade<small>Sourcing</small></div>
+        <div class="matrix-cell">adaConstruction<small>Civil &amp; EPC</small></div>
+        <div class="matrix-cell">adaElectrical<small>Power Infra</small></div>
+        <div class="matrix-cell">adaChemical<small>Oilfield Chem.</small></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell label">Personality</div>
+        <div class="matrix-cell">Quick, networked</div>
+        <div class="matrix-cell">Methodical, safety-led</div>
+        <div class="matrix-cell">Technical, precise</div>
+        <div class="matrix-cell">Specialist, scientific</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell label">Accent</div>
+        <div class="matrix-cell"><span class="accent-chip"><span class="dot" style="background:#e3001e;"></span>Master Red</span></div>
+        <div class="matrix-cell"><span class="accent-chip"><span class="dot" style="background:#5a5a5d;"></span>Concrete Grey</span></div>
+        <div class="matrix-cell"><span class="accent-chip"><span class="dot" style="background:#d99700;"></span>Voltage Yellow</span></div>
+        <div class="matrix-cell"><span class="accent-chip"><span class="dot" style="background:#0a7e7a;"></span>Solvent Teal</span></div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell label">Visual Cue</div>
+        <div class="matrix-cell">Routes, cargo, motion</div>
+        <div class="matrix-cell">Site lines, beams</div>
+        <div class="matrix-cell">Grid, circuits</div>
+        <div class="matrix-cell">Plates, molecules</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell label">Primary Buyer</div>
+        <div class="matrix-cell">Procurement heads</div>
+        <div class="matrix-cell">Developers, EPC clients</div>
+        <div class="matrix-cell">Energy, plant managers</div>
+        <div class="matrix-cell">Oilfield, drilling ops</div>
+      </div>
+      <div class="matrix-row">
+        <div class="matrix-cell label">Proof Asset</div>
+        <div class="matrix-cell">Supplier network</div>
+        <div class="matrix-cell">Portfolio, HSE record</div>
+        <div class="matrix-cell">Commissioned projects</div>
+        <div class="matrix-cell">Data sheets, field trials</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FUNNEL
+     ============================================================ -->
+<section class="funnel-bg">
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">07</span> Awareness Strategy
+    </div>
+    <h2 class="section-title reveal d1">From <em>unknown name</em><br/>to first-call vendor.</h2>
+    <p class="section-lede reveal d2">B2B awareness isn't impressions. It's being on the shortlist before the RFQ is written.</p>
+
+    <div class="funnel-wrap">
+      <div class="funnel-stages reveal d1">
+        <div class="funnel-stage">
+          <div class="fs-num">01</div>
+          <div>
+            <div class="fs-title">Visibility</div>
+            <div class="fs-desc">LinkedIn, sector press, trade media.</div>
+          </div>
+          <div class="fs-pct">100%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-num">02</div>
+          <div>
+            <div class="fs-title">Recognition</div>
+            <div class="fs-desc">Mark, colour, story start to register.</div>
+          </div>
+          <div class="fs-pct">62%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-num">03</div>
+          <div>
+            <div class="fs-title">Consideration</div>
+            <div class="fs-desc">Ada enters vendor lists. Decks get requested.</div>
+          </div>
+          <div class="fs-pct">28%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-num">04</div>
+          <div>
+            <div class="fs-title">Engagement</div>
+            <div class="fs-desc">Calls, site visits, RFQs. First contracts.</div>
+          </div>
+          <div class="fs-pct">11%</div>
+        </div>
+        <div class="funnel-stage">
+          <div class="fs-num">05</div>
+          <div>
+            <div class="fs-title">Advocacy</div>
+            <div class="fs-desc">Referrals. Cross-divisional sales follow.</div>
+          </div>
+          <div class="fs-pct">4%</div>
+        </div>
+      </div>
+      <div class="funnel-side reveal d2">
+        <h5>What this runs on</h5>
+        <h3>Earned moments. Not paid noise.</h3>
+        <p>The identity removes friction at every stage. Trade show, deck, hoarding — all read as Ada. Funnel compresses from 9 months to 6.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TRUST
+     ============================================================ -->
+<section class="trust-bg">
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">08</span> Trust Framework
+    </div>
+    <h2 class="section-title reveal d1">Five things every<br/>touchpoint must <em>do</em>.</h2>
+    <p class="section-lede reveal d2">Trust in B2B isn't a feeling. It's the absence of doubt.</p>
+
+    <div class="trust-grid">
+      <div class="trust-pillar reveal d1">
+        <div class="tp-num">01</div>
+        <svg class="tp-icon" viewBox="0 0 36 36" fill="none" stroke="#e3001e" stroke-width="1.5"><circle cx="18" cy="18" r="14"/><path d="M 12,18 L 16,22 L 24,14"/></svg>
+        <div class="tp-title">Clarity</div>
+        <p class="tp-text">Buyer knows what Ada does in five seconds.</p>
+      </div>
+      <div class="trust-pillar reveal d2">
+        <div class="tp-num">02</div>
+        <svg class="tp-icon" viewBox="0 0 36 36" fill="none" stroke="#e3001e" stroke-width="1.5"><rect x="6" y="10" width="24" height="18" rx="1"/><line x1="6" y1="15" x2="30" y2="15"/></svg>
+        <div class="tp-title">Consistency</div>
+        <p class="tp-text">Every surface speaks the same language.</p>
+      </div>
+      <div class="trust-pillar reveal d3">
+        <div class="tp-num">03</div>
+        <svg class="tp-icon" viewBox="0 0 36 36" fill="none" stroke="#e3001e" stroke-width="1.5"><polygon points="18,5 30,12 30,24 18,31 6,24 6,12"/></svg>
+        <div class="tp-title">Credibility</div>
+        <p class="tp-text">Numbers, names, certifications in every asset.</p>
+      </div>
+      <div class="trust-pillar reveal d4">
+        <div class="tp-num">04</div>
+        <svg class="tp-icon" viewBox="0 0 36 36" fill="none" stroke="#e3001e" stroke-width="1.5"><path d="M 5,28 Q 18,5 31,28"/><circle cx="18" cy="22" r="3"/></svg>
+        <div class="tp-title">Continuity</div>
+        <p class="tp-text">The mark survives new markets and languages.</p>
+      </div>
+      <div class="trust-pillar reveal d5">
+        <div class="tp-num">05</div>
+        <svg class="tp-icon" viewBox="0 0 36 36" fill="none" stroke="#e3001e" stroke-width="1.5"><circle cx="18" cy="18" r="14"/><line x1="18" y1="18" x2="18" y2="9"/><line x1="18" y1="18" x2="25" y2="22"/></svg>
+        <div class="tp-title">Cadence</div>
+        <p class="tp-text">Visibility is a habit, not a campaign.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     TIMELINE
+     ============================================================ -->
+<section class="timeline-bg">
+  <div class="wrap">
+    <div class="section-num reveal" style="color: rgba(255,255,255,.5);">
+      <span class="red-tag">09</span> Phased Rollout
+    </div>
+    <h2 class="section-title reveal d1" style="color: var(--paper);">Kickoff to launch.<br/><em>Four</em> weeks.</h2>
+    <p class="section-lede reveal d2" style="color: rgba(255,255,255,.7);">Phase 1 is the brand foundation. Phases 2 to 4 are activation and cadence.</p>
+
+    <div class="timeline-wrap reveal d1">
+      <div class="timeline-axis">
+        <div class="head">Workstream</div>
+        <div>W1</div><div>W2</div><div>W3</div><div>W4</div><div>Q3</div><div>Q4</div><div>2027 Q1</div><div>Q2</div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-label">Discovery &amp; Strategy<small>Phase 1 · Foundation</small></div>
+        <div class="timeline-bar"><div class="fill" style="left:0%; width:13%;">Wk 1</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-label">Logo &amp; Mark<small>3 directions · 2 rounds</small></div>
+        <div class="timeline-bar"><div class="fill" style="left:8%; width:18%;">Wk 1–2</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-label">Sub-brand Lockups<small>4 divisions · variations</small></div>
+        <div class="timeline-bar"><div class="fill" style="left:18%; width:14%;">Wk 2–3</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-label">Brand Kit<small>Mini guideline book</small></div>
+        <div class="timeline-bar"><div class="fill" style="left:25%; width:15%;">Wk 3–4</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-label">Stationery &amp; Collateral<small>Phase 2 · Activation</small></div>
+        <div class="timeline-bar"><div class="fill muted" style="left:38%; width:14%;">Q3</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-label">Website<small>Master + 4 division pages</small></div>
+        <div class="timeline-bar"><div class="fill muted" style="left:42%; width:24%;">Q3 — Q4</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-label">Sales Decks<small>Master + 4 division decks</small></div>
+        <div class="timeline-bar"><div class="fill muted" style="left:50%; width:14%;">Q3</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-label">Trade-show &amp; Signage<small>Phase 3 · Market launch</small></div>
+        <div class="timeline-bar"><div class="fill muted" style="left:63%; width:14%;">Q4</div></div>
+      </div>
+      <div class="timeline-row">
+        <div class="timeline-label">Content Cadence<small>Phase 4 · Compounding</small></div>
+        <div class="timeline-bar"><div class="fill outline" style="left:65%; width:35%;">Q4 → ongoing</div></div>
+      </div>
+    </div>
+
+    <div class="timeline-milestones">
+      <div class="milestone reveal d1">
+        <div class="milestone-week">Week 4 · June end</div>
+        <div class="milestone-title">Brand foundation locked.</div>
+        <div class="milestone-desc">Logo, lockups, palette, type, mini book. Ada is ready to apply.</div>
+      </div>
+      <div class="milestone reveal d2">
+        <div class="milestone-week">Q3 · Day 90</div>
+        <div class="milestone-title">Sales surface live.</div>
+        <div class="milestone-desc">Website, decks, stationery, office signage.</div>
+      </div>
+      <div class="milestone reveal d3">
+        <div class="milestone-week">Q4 · Day 180</div>
+        <div class="milestone-title">First major activation.</div>
+        <div class="milestone-desc">Trade-show booth. Dubai project hoarding.</div>
+      </div>
+      <div class="milestone reveal d4">
+        <div class="milestone-week">2027 Q2 · Day 365</div>
+        <div class="milestone-title">Cadence at full speed.</div>
+        <div class="milestone-desc">Weekly content. LinkedIn leadership. Campaigns scaling.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     INVESTMENT — single tier in AED
+     ============================================================ -->
+<section class="invest-bg">
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">10</span> Investment
+    </div>
+    <h2 class="section-title reveal d1">Phase 1.<br/>Logo + <em>minimal</em> brand kit.</h2>
+    <p class="section-lede reveal d2">Delivered in four weeks. Everything else (website, decks, signage, content) sits in optional later phases — quoted once Phase 1 is signed off.</p>
+
+    <div class="invest-card-wrapper locked" id="investWrapper">
+      <div class="invest-card reveal d1">
+        <div class="invest-left">
+          <div class="invest-num">▶ Phase 1 · Foundation</div>
+          <div class="invest-name">Logo &amp; Brand Kit</div>
+          <div class="invest-tagline">One master logo + minimal brand kit</div>
+
+          <div class="invest-price">
+            <span class="currency">AED</span>
+            <span class="figure">9,100</span>
+          </div>
+
+          <div class="invest-foot">
+            <strong>4 weeks delivery</strong>
+            Single payment · 50/50 split<br/>
+            Final figure confirmed on the walkthrough call
+          </div>
+        </div>
+
+        <div class="invest-right">
+          <h5>What's included</h5>
+          <ul class="invest-list">
+            <li>One master ada logo — 3 concept directions, 2 rounds</li>
+            <li>Logo variations &amp; primary lock-ups</li>
+            <li>Colour palette</li>
+            <li>Typography selection</li>
+            <li>Minimal brand book (PDF)</li>
+            <li>Full logo file pack (all formats)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Lock overlay -->
+      <div class="invest-lock" id="investLock">
+        <div class="invest-lock-inner">
+          <div class="lock-eyebrow"><span class="pip"></span>Confidential · Phase 1</div>
+          <svg class="lock-icon" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="14" y="25" width="28" height="20" rx="2"/>
+            <path d="M 20,25 V 19 a 8,8 0 0 1 16,0 V 25"/>
+            <circle cx="28" cy="34" r="2.5" fill="currentColor" stroke="none"/>
+            <line x1="28" y1="36.5" x2="28" y2="40"/>
+          </svg>
+          <div class="lock-title">Prepared for <em>Mr. Zuhair</em>.</div>
+          <div class="lock-sub">Pricing &amp; scope reserved for Ada Group leadership.</div>
+          <button class="lock-btn" type="button" id="lockBtn">
+            <span>Reveal Pricing</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="invest-note reveal">
+      Phase 1 covers the master mark and core kit. Sub-brand lockups, full brand book, website and rollout assets sit in later phases — quoted once direction is signed off.
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     WHY
+     ============================================================ -->
+<section class="why-bg">
+  <div class="wrap">
+    <div class="section-num reveal">
+      <span class="red-tag">11</span> Why Goldenflitch
+    </div>
+    <h2 class="section-title reveal d1">A studio that has<br/>done this <em>before</em>.</h2>
+    <p class="section-lede reveal d2">Industrial groups. Ceramic majors. Energy. Real estate. Logistics. India, the Gulf, Africa, the US.</p>
+
+    <div class="why-stats">
+      <div class="why-stat reveal d1">
+        <div class="why-stat-num">06<em>yr</em></div>
+        <div class="why-stat-label">Years building brands</div>
+      </div>
+      <div class="why-stat reveal d2">
+        <div class="why-stat-num">55<em>+</em></div>
+        <div class="why-stat-label">Designers in-house</div>
+      </div>
+      <div class="why-stat reveal d3">
+        <div class="why-stat-num">35<em>+</em></div>
+        <div class="why-stat-label">Markets served</div>
+      </div>
+      <div class="why-stat reveal d4">
+        <div class="why-stat-num">600<em>+</em></div>
+        <div class="why-stat-label">Developers via Antino</div>
+      </div>
+    </div>
+
+    <div class="why-clients reveal">
+      <div class="why-clients-label">A few we have built for</div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <span class="marquee-item">RAK Porcelain<span class="dot"></span></span>
+          <span class="marquee-item">Hitachi<span class="dot"></span></span>
+          <span class="marquee-item">HOABL<span class="dot"></span></span>
+          <span class="marquee-item">M3M Real Estate<span class="dot"></span></span>
+          <span class="marquee-item">MAMAstops<span class="dot"></span></span>
+          <span class="marquee-item">GMR Green<span class="dot"></span></span>
+          <span class="marquee-item">Oben Electric<span class="dot"></span></span>
+          <span class="marquee-item">ERP Force<span class="dot"></span></span>
+          <span class="marquee-item">Brij Hotels<span class="dot"></span></span>
+          <span class="marquee-item">RAK Porcelain<span class="dot"></span></span>
+          <span class="marquee-item">Hitachi<span class="dot"></span></span>
+          <span class="marquee-item">HOABL<span class="dot"></span></span>
+          <span class="marquee-item">M3M Real Estate<span class="dot"></span></span>
+          <span class="marquee-item">MAMAstops<span class="dot"></span></span>
+          <span class="marquee-item">GMR Green<span class="dot"></span></span>
+          <span class="marquee-item">Oben Electric<span class="dot"></span></span>
+          <span class="marquee-item">ERP Force<span class="dot"></span></span>
+          <span class="marquee-item">Brij Hotels<span class="dot"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CLOSING
+     ============================================================ -->
+<section class="closing">
+  <div class="closing-shape">
+    <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="400" r="380" fill="none" stroke="#e3001e" stroke-width="1"/>
+      <circle cx="400" cy="400" r="280" fill="none" stroke="#e3001e" stroke-width="1"/>
+      <circle cx="400" cy="400" r="180" fill="none" stroke="#e3001e" stroke-width="1"/>
+      <circle cx="400" cy="400" r="80" fill="none" stroke="#e3001e" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="wrap closing-content">
+    <div class="closing-eyebrow reveal">Next Steps</div>
+    <h2 class="reveal d1">Let's walk it<br/>through on a <em>call</em>.</h2>
+    <p class="big reveal d2">We don't send proposals and disappear. Next: three creative directions, live. You pick what feels true.</p>
+
+    <div class="cta-grid">
+      <a class="cta-card reveal d1" href="mailto:harshad@goldenflitch.com?subject=Ada%20Group%20—%20Walkthrough%20Call">
+        <div class="cta-card-num">▶ Step 01</div>
+        <div class="cta-card-title">Book the walkthrough</div>
+        <div class="cta-card-text">60 minutes. Three directions. Scope alignment.</div>
+      </a>
+      <a class="cta-card reveal d2" href="mailto:harshad@goldenflitch.com?subject=Ada%20Group%20—%20Case%20Studies">
+        <div class="cta-card-num">▶ Step 02</div>
+        <div class="cta-card-title">Request case studies</div>
+        <div class="cta-card-text">RAK, Hitachi, HOABL, GMR Green — closest to Ada.</div>
+      </a>
+    </div>
+
+    <div class="footer-meta">
+      <div>
+        <strong>Harshad Bhardwaj</strong>
+        Head of Growth &amp; Strategy<br/>
+        <svg class="gf-logo md" aria-label="Goldenflitch Studios" style="margin-top:10px; color: var(--paper);"><use href="#gfLogo"/></svg>
+      </div>
+      <div>
+        <strong>Reach us</strong>
+        <a href="mailto:harshad@goldenflitch.com" style="color:inherit; text-decoration:none;">harshad@goldenflitch.com</a><br/>
+        Gurgaon · Bangalore · Mumbai
+      </div>
+      <div>
+        <strong>Document</strong>
+        ADA / 2026 / 01 · v1.1<br/>
+        Prepared May 2026
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    progress.style.width = pct + '%';
+  });
+
+  const heroShape = document.getElementById('heroShape');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight) {
+      heroShape.style.transform = `translateY(calc(-50% + ${y * 0.35}px)) rotate(${y * 0.05}deg)`;
+    }
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const cue = document.querySelector('.scroll-cue');
+  window.addEventListener('scroll', () => {
+    const o = Math.max(0, 1 - (window.scrollY / 200));
+    if (cue) cue.style.opacity = o;
+  });
+
+  // Pricing lock screen — click to reveal
+  const investWrapper = document.getElementById('investWrapper');
+  const investLock = document.getElementById('investLock');
+  if (investLock && investWrapper) {
+    const unlock = (e) => {
+      e.stopPropagation();
+      investWrapper.classList.remove('locked');
+    };
+    investLock.addEventListener('click', unlock);
+  }
+</script>
+
+</body>
+</html>
